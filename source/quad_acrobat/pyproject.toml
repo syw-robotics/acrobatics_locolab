@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quad_acrobat"
+version = "0.1.0"
+description = "Go2 acrobatics tasks for LocoLab."
+requires-python = ">=3.12"
+dependencies = ["locolab"]
+
+[project.entry-points."locolab.tasks"]
+quad_acrobat = "quad_acrobat.tasks"
+
+[tool.setuptools]
+package-dir = {quad_acrobat = "."}
+packages = [
+    "quad_acrobat",
+    "quad_acrobat.tasks",
+    "quad_acrobat.tasks.mdp",
+    "quad_acrobat.tasks.config",
+    "quad_acrobat.tasks.config.unitree_go2",
+    "quad_acrobat.tasks.config.unitree_go2.mdp_cfg",
+    "quad_acrobat.tasks.config.unitree_go2.agents",
+    "quad_acrobat.tasks.config.unitree_go2w",
+    "quad_acrobat.tasks.config.unitree_go2w.mdp_cfg",
+    "quad_acrobat.tasks.config.unitree_go2w.agents",
+    "quad_acrobat.utils",
+]
