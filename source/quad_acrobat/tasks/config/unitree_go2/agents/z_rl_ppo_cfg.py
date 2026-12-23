@@ -43,11 +43,13 @@ class Go2PPOBaseRunnerCfg(ZRlOnPolicyRunnerCfg):
         activation="elu",
         obs_normalization=True,
         distribution_cfg=ZRlMLPModelCfg.GaussianDistributionCfg(init_std=1.0),
+        init_weights=0.01,  # Use orthogonal init
     )
     critic = ZRlMLPModelCfg(
         hidden_dims=[512, 256, 128],
         activation="elu",
         obs_normalization=True,
+        init_weights=0.01,  # Use orthogonal init
     )
 
 @configclass
@@ -58,3 +60,14 @@ class Go2HandStandPPORunnerCfg(Go2PPOBaseRunnerCfg):
 @configclass
 class Go2FootStandPPORunnerCfg(Go2PPOBaseRunnerCfg):
     experiment_name = "go2_foot_stand"
+
+
+@configclass
+class Go2FlipTrackingPPORunnerCfg(Go2PPOBaseRunnerCfg):
+    experiment_name = "go2_flip_tracking"
+
+    def __post_init__(self):
+        # The full-body tracking observations have no mirror transforms.
+        self.algorithm.entropy_coef = 0.005
+        self.algorithm.symmetry_augmentation = False
+        self.algorithm.symmetry_cfg = None

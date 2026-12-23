@@ -17,3 +17,12 @@ register_manager_based_rl_env(
         "z_rl_cfg_entry_point": f"{__name__}.agents.z_rl_ppo_cfg:Go2FootStandPPORunnerCfg",
     },
 )
+
+register_manager_based_rl_env(
+    task_id="FlipTracking-Go2",
+    env_cfg_module=f"{__name__}.flip_env_cfg",
+    env_cfg_name="Go2FlipTrackingEnvCfg",
+    agent_cfg_entry_points={
+        "z_rl_cfg_entry_point": f"{__name__}.agents.z_rl_ppo_cfg:Go2FlipTrackingPPORunnerCfg",
+    },
+)

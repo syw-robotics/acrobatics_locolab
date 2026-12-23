@@ -15,13 +15,13 @@ from isaaclab.sim.schemas import UsdPhysicsCollisionCfg
 from isaaclab.utils import configclass
 
 from locolab.assets.robots.unitree.Go2W.go2w import UNITREE_GO2W_CFG
-from locolab.utils.physics import set_locomotion_physics, set_self_collisions
+from locolab.utils.physics import set_locomotion_physics
 from locolab.utils.scene import blue_sky_light_cfg, flat_rough_terrain_visual_material_cfg
 from locolab.utils.terrains import TerrainImporterCfg
 from locolab.utils.terrains.terrains_cfg import FLAT_ROUGH_TERRAINS_CFG
 
-from .mdp_cfg import (
-    FLAT_CONTACT_SENSOR_LINK_NAMES,
+from .mdp_cfg import FLAT_CONTACT_SENSOR_LINK_NAMES
+from .mdp_cfg.stand_mdp_cfg import (
     ActionsCfg,
     CommandsCfg,
     EventCfg,
@@ -52,6 +52,7 @@ class Go2WFlatSceneCfg(InteractiveSceneCfg):
             sub_terrains={
                 "flat_rough": FLAT_ROUGH_TERRAINS_CFG.sub_terrains["flat_rough"].replace(
                     noise_range=(-0.05, 0.05),
+                    roughness_strengths=(0.4, 0.7, 1.0),
                 ),
             },
         ),
@@ -100,7 +101,6 @@ class Go2WHandStandEnvCfg(ManagerBasedRLEnvCfg):
             steel=dict(articulation_constraint_max=160),
             physx=dict(rigid_patch_count=2**16),
         )
-        set_self_collisions(self.scene.robot.spawn, False)
         self.scene.robot.spawn.collision_props["/(?!.*(?:_foot/|_calf/|/base/)).*"] = [
             UsdPhysicsCollisionCfg(collision_enabled=False)
         ]

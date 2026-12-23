@@ -1,4 +1,1 @@
-"""MDP terms for the Go2 handstand task."""
-
-from .commands import *
-from .rewards import *
+"""Task-specific MDP terms for quadrupedal acrobatics."""

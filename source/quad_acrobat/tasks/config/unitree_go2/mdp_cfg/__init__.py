@@ -7,7 +7,7 @@ FLAT_CONTACT_SENSOR_LINK_NAMES = "(base|.*_(foot|calf))"
 ROUGH_CONTACT_SENSOR_LINK_NAMES = "(base|.*_(foot|calf|thigh))"
 PRESERVE_ORDER = True
 
-GAIT_PERIOD = 0.8
+GAIT_PERIOD = 0.9
 
 # fmt: off
 JOINT_NAMES = [
@@ -35,15 +35,3 @@ REAR_LEG_JOINT_NAMES_WITHOUT_HIP = [
     "RL_thigh_joint", "RL_calf_joint",
 ]
 # fmt: on
-
-from .actions_cfg import ActionsCfg
-from .commands_cfg import CommandsCfg
-from .events_cfg import EventCfg
-from .observations_cfg import PropObsCfg, PrivObsCfg
-from .rewards_cfg import FootStandRewardsCfg, HandStandRewardsCfg
-from .terminations_cfg import TerminationsCfg
-
-__all__ = [
-    "ActionsCfg", "CommandsCfg", "EventCfg", "PropObsCfg", "PrivObsCfg",
-    "FootStandRewardsCfg", "HandStandRewardsCfg", "TerminationsCfg",
-]

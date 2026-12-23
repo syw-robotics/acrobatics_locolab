@@ -30,21 +30,3 @@ REAR_LEG_JOINT_NAMES = [
 FRONT_THIGH_JOINT_NAMES = [ "FR_thigh_joint", "FL_thigh_joint" ]
 REAR_THIGH_JOINT_NAMES = [ "RR_thigh_joint", "RL_thigh_joint" ]
 # fmt: on
-
-from .actions_cfg import ActionsCfg
-from .commands_cfg import CommandsCfg
-from .events_cfg import EventCfg
-from .observations_cfg import PrivObsCfg, PropObsCfg
-from .rewards_cfg import FootStandRewardsCfg, HandStandRewardsCfg
-from .terminations_cfg import TerminationsCfg
-
-__all__ = [
-    "ActionsCfg",
-    "CommandsCfg",
-    "EventCfg",
-    "PropObsCfg",
-    "PrivObsCfg",
-    "FootStandRewardsCfg",
-    "HandStandRewardsCfg",
-    "TerminationsCfg",
-]

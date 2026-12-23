@@ -16,13 +16,13 @@ from isaaclab.sim.schemas import UsdPhysicsCollisionCfg
 from isaaclab.utils import configclass
 
 from locolab.assets.robots.unitree.Go2.go2 import UNITREE_GO2_CFG
-from locolab.utils.physics import set_locomotion_physics, set_self_collisions
+from locolab.utils.physics import set_locomotion_physics
 from locolab.utils.scene import blue_sky_light_cfg, flat_rough_terrain_visual_material_cfg
 from locolab.utils.terrains import TerrainImporterCfg
 from locolab.utils.terrains.terrains_cfg import FLAT_ROUGH_TERRAINS_CFG
 
-from .mdp_cfg import (
-    FLAT_CONTACT_SENSOR_LINK_NAMES,
+from .mdp_cfg import FLAT_CONTACT_SENSOR_LINK_NAMES
+from .mdp_cfg.stand_mdp_cfg import (
     ActionsCfg,
     CommandsCfg,
     EventCfg,
@@ -53,6 +53,7 @@ class Go2FlatSceneCfg(InteractiveSceneCfg):
             sub_terrains={
                 "flat_rough": FLAT_ROUGH_TERRAINS_CFG.sub_terrains["flat_rough"].replace(
                     noise_range=(-0.05, 0.05),
+                    roughness_strengths=(0.4, 0.7, 1.0),
                 ),
             },
         ),
@@ -80,8 +81,8 @@ class Go2HandStandEnvCfg(ManagerBasedRLEnvCfg):
     """Four-foot stand and front-foot handstand on flat rough terrain."""
 
     seed: int = 42
-
     scene: Go2FlatSceneCfg = Go2FlatSceneCfg(num_envs=4096, env_spacing=2.5)
+    episode_length_s = 20.0
     observations: Go2ObservationsCfg = Go2ObservationsCfg()
     actions: ActionsCfg = ActionsCfg()
     commands: CommandsCfg = CommandsCfg()
@@ -91,7 +92,6 @@ class Go2HandStandEnvCfg(ManagerBasedRLEnvCfg):
 
     def __post_init__(self):
         self.decimation = 4
-        self.episode_length_s = 20.0
         self.sim.dt = 0.005
         self.sim.render_interval = self.decimation
         self.sim.physics_material = self.scene.terrain.physics_material
@@ -101,7 +101,6 @@ class Go2HandStandEnvCfg(ManagerBasedRLEnvCfg):
             steel=dict(articulation_constraint_max=128),
             physx=dict(rigid_patch_count=2**16),
         )
-        set_self_collisions(self.scene.robot.spawn, False)
         self.scene.robot.spawn.collision_props["/(?!.*(base|foot|calf)).*"] = [
             UsdPhysicsCollisionCfg(collision_enabled=False)
         ]
