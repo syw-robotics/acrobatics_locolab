@@ -1,6 +1,6 @@
-# Quadrupedal Acrobatics
+# Robot Acrobatics
 
-Quadrupedal Acrobatics is a [LocoLab](https://github.com/syw-robotics/LocoLab) external project, built on [Isaac Lab](https://github.com/isaac-sim/IsaacLab) and [Z-RL](https://github.com/syw-robotics/z_rl). It provides two-legged walking tasks for quadruped robots, with solid training and sim-to-real performance.
+This is a [LocoLab](https://github.com/syw-robotics/LocoLab) external project, built on [Isaac Lab](https://github.com/isaac-sim/IsaacLab) and [Z-RL](https://github.com/syw-robotics/z_rl). It provides tasks for handstand and footstand walking on quadrupeds and whole-body flip tracking on quadrupeds, wheeled quadrupeds, and humanoids.
 
 ## Supported Tasks
 
@@ -17,7 +17,7 @@ Quadrupedal Acrobatics is a [LocoLab](https://github.com/syw-robotics/LocoLab) e
 With Isaac Lab, LocoLab, and Z-RL installed, activate that Python environment and run this from the repository root.
 
 ```bash
-python -m pip install --no-build-isolation --no-deps -e source/quad_acrobat
+python -m pip install --no-build-isolation --no-deps -e source/acrobatics
 ```
 
 ## Train and Play
@@ -62,7 +62,3 @@ python scripts/z_rl/play.py --task FlipTracking-G1 --physics newton_steel --vise
 
 If the motion directory has moved since training, pass its new path to `play.py` with `--motion_file`, for example `--motion_file motions/flip/as2/policy_50hz_fix_stand` for AS2. Use the same clips that the checkpoint was trained on.
 
-## TODO
-
-- [x] Add support for Unitree AS2.
-- [x] Add front flips and side flips for Go2.

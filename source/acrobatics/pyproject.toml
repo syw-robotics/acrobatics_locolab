@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "acrobatics"
+version = "0.1.0"
+description = "Robot acrobatics tasks for LocoLab."
+requires-python = ">=3.12"
+dependencies = ["locolab"]
+
+[project.entry-points."locolab.tasks"]
+acrobatics = "acrobatics.tasks"
+
+[tool.setuptools]
+package-dir = {acrobatics = "."}
+packages = [
+    "acrobatics",
+    "acrobatics.tasks",
+    "acrobatics.tasks.mdp",
+    "acrobatics.tasks.mdp.flip_mdp",
+    "acrobatics.tasks.mdp.stand_mdp",
+    "acrobatics.tasks.config",
+    "acrobatics.tasks.config.unitree_as2",
+    "acrobatics.tasks.config.unitree_as2.mdp_cfg",
+    "acrobatics.tasks.config.unitree_as2.mdp_cfg.flip_mdp_cfg",
+    "acrobatics.tasks.config.unitree_as2.mdp_cfg.stand_mdp_cfg",
+    "acrobatics.tasks.config.unitree_as2.agents",
+    "acrobatics.tasks.config.unitree_g1",
+    "acrobatics.tasks.config.unitree_g1.mdp_cfg",
+    "acrobatics.tasks.config.unitree_g1.mdp_cfg.flip_mdp_cfg",
+    "acrobatics.tasks.config.unitree_g1.agents",
+    "acrobatics.tasks.config.unitree_go2",
+    "acrobatics.tasks.config.unitree_go2.mdp_cfg",
+    "acrobatics.tasks.config.unitree_go2.mdp_cfg.flip_mdp_cfg",
+    "acrobatics.tasks.config.unitree_go2.mdp_cfg.stand_mdp_cfg",
+    "acrobatics.tasks.config.unitree_go2.agents",
+    "acrobatics.tasks.config.unitree_go2w",
+    "acrobatics.tasks.config.unitree_go2w.mdp_cfg",
+    "acrobatics.tasks.config.unitree_go2w.mdp_cfg.flip_mdp_cfg",
+    "acrobatics.tasks.config.unitree_go2w.mdp_cfg.stand_mdp_cfg",
+    "acrobatics.tasks.config.unitree_go2w.agents",
+    "acrobatics.utils",
+]
