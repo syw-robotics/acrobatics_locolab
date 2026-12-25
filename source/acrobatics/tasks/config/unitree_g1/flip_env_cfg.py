@@ -82,7 +82,7 @@ class G1TrackingSceneCfg(InteractiveSceneCfg):
 
 @configclass
 class G1TrackingObservationsCfg:
-    policy: PropObsCfg = PropObsCfg()
+    policy: PropObsCfg = PropObsCfg(history_length=5)
     critic: PrivObsCfg = PrivObsCfg()
 
 

@@ -16,7 +16,7 @@ class Go2WTrackingSceneCfg(Go2TrackingSceneCfg):
 
 @configclass
 class Go2WTrackingObservationsCfg:
-    policy: PropObsCfg = PropObsCfg()
+    policy: PropObsCfg = PropObsCfg(history_length=5)
     critic: PrivObsCfg = PrivObsCfg()
 
 

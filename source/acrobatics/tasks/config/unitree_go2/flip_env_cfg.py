@@ -18,7 +18,7 @@ from isaaclab.sim.schemas import UsdPhysicsCollisionCfg
 from isaaclab.utils import configclass
 
 from locolab.assets.robots.unitree.Go2.go2 import UNITREE_GO2_CFG
-from locolab.utils.physics import set_locomotion_physics
+from locolab.utils.physics import set_locomotion_physics, set_self_collisions
 from locolab.utils.scene import blue_sky_light_cfg, flat_rough_terrain_visual_material_cfg
 from locolab.utils.terrains import TerrainImporterCfg
 from locolab.utils.terrains.terrains_cfg import FLAT_ROUGH_TERRAINS_CFG
@@ -65,7 +65,7 @@ class Go2TrackingSceneCfg(InteractiveSceneCfg):
 
 @configclass
 class Go2TrackingObservationsCfg:
-    policy: PropObsCfg = PropObsCfg()
+    policy: PropObsCfg = PropObsCfg(history_length=5)
     critic: PrivObsCfg = PrivObsCfg()
 
 
@@ -87,9 +87,10 @@ class Go2FlipTrackingEnvCfg(ManagerBasedRLEnvCfg):
         self.sim.render_interval = self.decimation
         self.sim.physics_material = self.scene.terrain.physics_material
         set_locomotion_physics(self.sim, mjwarp=dict(njmax=256, nconmax=32), physx=dict(rigid_patch_count=2**17))
-        self.scene.robot.spawn.collision_props["/(?!.*(base|foot|calf)).*"] = [
-            UsdPhysicsCollisionCfg(collision_enabled=False)
+        #  self.scene.robot.spawn.collision_props["/(?!.*(base|foot|calf)).*"] = [
+        #      UsdPhysicsCollisionCfg(collision_enabled=False)
         ]
+        set_self_collisions(self.scene.robot.spawn, True)
 
     def _configure_play(self):
         self.scene.num_envs = 8

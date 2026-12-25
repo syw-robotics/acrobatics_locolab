@@ -76,3 +76,9 @@ class RewardsCfg:
             "torque_clip": 50.0,
         },
     )
+    # -- collision --
+    self_collisions = RewTerm(
+        func=mdp.self_collision_cost,
+        weight=-1.0,
+        params={"sensor_names": ["self_collision_contact_forces"], "force_threshold": 1.0},
+    )
