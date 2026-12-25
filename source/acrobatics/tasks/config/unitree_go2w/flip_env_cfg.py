@@ -16,7 +16,7 @@ class Go2WTrackingSceneCfg(Go2TrackingSceneCfg):
 
 @configclass
 class Go2WTrackingObservationsCfg:
-    policy: PropObsCfg = PropObsCfg(history_length=5)
+    policy: PropObsCfg = PropObsCfg()
     critic: PrivObsCfg = PrivObsCfg()
 
 
@@ -26,6 +26,11 @@ class Go2WFlipTrackingEnvCfg(Go2FlipTrackingEnvCfg):
     observations: Go2WTrackingObservationsCfg = Go2WTrackingObservationsCfg()
     actions: ActionsCfg = ActionsCfg()
     commands: CommandsCfg = CommandsCfg()
+
+    def __post_init__(self):
+        super().__post_init__()
+        # A level wheel rests on both ends of its cylinder.
+        self.events.steel_ground.params["contacts_per_foot"] = 2
 
 
 @configclass

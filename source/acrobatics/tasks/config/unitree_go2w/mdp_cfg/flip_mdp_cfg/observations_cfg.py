@@ -15,6 +15,7 @@ class PropObsCfg(Go2PropObsCfg):
         func=mdp.joint_vel_rel,
         params={"asset_cfg": SceneEntityCfg("robot", joint_names=WHEEL_JOINT_NAMES, preserve_order=PRESERVE_ORDER)},
         noise=Unoise(n_min=-1.0, n_max=1.0),
+        history_length=5,
     )
 
 

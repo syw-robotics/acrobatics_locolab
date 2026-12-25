@@ -19,9 +19,10 @@ from isaaclab.utils import configclass
 
 from locolab.assets.robots.unitree.Go2.go2 import UNITREE_GO2_IIT_INERTIA_CFG
 from locolab.utils.physics import set_locomotion_physics, set_self_collisions
-from locolab.utils.scene import blue_sky_light_cfg, flat_rough_terrain_visual_material_cfg
+from locolab.utils.scene import blue_sky_light_cfg, flat_terrain_visual_material_cfg
 from locolab.utils.terrains import TerrainImporterCfg
-from locolab.utils.terrains.terrains_cfg import FLAT_ROUGH_TERRAINS_CFG
+
+from acrobatics.tasks.mdp.flip_mdp.steel import SoftContactSteelSolver, SoftContactSteelSolverCfg
 
 from .mdp_cfg import CONTACT_SENSOR_LINK_NAMES
 from .mdp_cfg.flip_mdp_cfg import (
@@ -39,22 +40,14 @@ from .mdp_cfg.flip_mdp_cfg import (
 class Go2TrackingSceneCfg(InteractiveSceneCfg):
     terrain: TerrainImporterCfg = TerrainImporterCfg(
         prim_path="/World/ground",
-        terrain_type="generator",
-        terrain_generator=FLAT_ROUGH_TERRAINS_CFG.replace(
-            sub_terrains={
-                "flat_rough": FLAT_ROUGH_TERRAINS_CFG.sub_terrains["flat_rough"].replace(
-                    noise_range=(-0.05, 0.05),
-                    roughness_strengths=(0.4, 0.7, 1.0),
-                ),
-            },
-        ),
+        terrain_type="plane",
         physics_material=PhysxRigidBodyMaterialCfg(
             friction_combine_mode="multiply",
             restitution_combine_mode="multiply",
             static_friction=1.0,
             dynamic_friction=1.0,
         ),
-        visual_material=flat_rough_terrain_visual_material_cfg(),
+        visual_material=flat_terrain_visual_material_cfg(),
         debug_vis=False,
     )
 
@@ -69,7 +62,7 @@ class Go2TrackingSceneCfg(InteractiveSceneCfg):
 
 @configclass
 class Go2TrackingObservationsCfg:
-    policy: PropObsCfg = PropObsCfg(history_length=5)
+    policy: PropObsCfg = PropObsCfg()
     critic: PrivObsCfg = PrivObsCfg()
 
 
@@ -91,6 +84,8 @@ class Go2FlipTrackingEnvCfg(ManagerBasedRLEnvCfg):
         self.sim.render_interval = self.decimation
         self.sim.physics_material = self.scene.terrain.physics_material
         set_locomotion_physics(self.sim, mjwarp=dict(njmax=256, nconmax=32), physx=dict(rigid_patch_count=2**17))
+        steel = self.sim.physics.newton_steel
+        steel.solver_cfg = SoftContactSteelSolverCfg(**vars(steel.solver_cfg)).replace(class_type=SoftContactSteelSolver)
         set_self_collisions(self.scene.robot.spawn, True)
 
     def _configure_play(self):

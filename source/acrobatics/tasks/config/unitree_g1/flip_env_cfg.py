@@ -22,6 +22,8 @@ from locolab.utils.scene import blue_sky_light_cfg, flat_rough_terrain_visual_ma
 from locolab.utils.terrains import TerrainImporterCfg
 from locolab.utils.terrains.terrains_cfg import FLAT_ROUGH_TERRAINS_CFG
 
+from acrobatics.tasks.mdp.flip_mdp.steel import SoftContactSteelSolver, SoftContactSteelSolverCfg
+
 from .mdp_cfg import SELF_COLLISION_LINK_NAMES
 from .mdp_cfg.flip_mdp_cfg import (
     ActionsCfg,
@@ -82,7 +84,7 @@ class G1TrackingSceneCfg(InteractiveSceneCfg):
 
 @configclass
 class G1TrackingObservationsCfg:
-    policy: PropObsCfg = PropObsCfg(history_length=5)
+    policy: PropObsCfg = PropObsCfg()
     critic: PrivObsCfg = PrivObsCfg()
 
 
@@ -109,6 +111,8 @@ class G1FlipTrackingEnvCfg(ManagerBasedRLEnvCfg):
             steel=dict(articulation_constraint_max=384),
             physx=dict(rigid_patch_count=2**17),
         )
+        steel = self.sim.physics.newton_steel
+        steel.solver_cfg = SoftContactSteelSolverCfg(**vars(steel.solver_cfg)).replace(class_type=SoftContactSteelSolver)
         set_self_collisions(self.scene.robot.spawn, True)
         self.scene.robot.spawn.collision_props["/.*ankle_roll_link/collisions.*"][0].solref = (0.01, 1.0)
         self.scene.self_collision_contact_forces.update_period = self.sim.dt

@@ -12,6 +12,8 @@ from isaaclab.utils import configclass
 
 import locolab.tasks.manager_based.locomotion.tracking.mdp as mdp
 
+from acrobatics.tasks.mdp.flip_mdp.steel import randomize_steel_ground
+
 from .. import FOOT_LINK_NAMES, JOINT_NAMES, PRESERVE_ORDER, TORSO_LINK_NAME
 from . import VELOCITY_RANGE
 
@@ -47,6 +49,18 @@ class EventCfg:
         params={
             "asset_cfg": SceneEntityCfg("robot", body_names=TORSO_LINK_NAME),
             "com_range": {"x": (-0.025, 0.025), "y": (-0.05, 0.05), "z": (-0.05, 0.05)},
+        },
+    )
+
+    steel_ground = EventTerm(
+        func=randomize_steel_ground,
+        mode="startup",
+        params={
+            "asset_cfg": SceneEntityCfg("robot", body_names=FOOT_LINK_NAMES),
+            "contacts_per_foot": 14,  # Seven sole capsules with two endpoints each.
+            "compression_mm": ((0.0, 0.0), (0.5, 1.5), (1.5, 3.0), (3.0, 5.0)),
+            "probabilities": (0.5, 0.3, 0.10, 0.10),
+            "damping_ratio_range": (0.3, 0.8),
         },
     )
 
