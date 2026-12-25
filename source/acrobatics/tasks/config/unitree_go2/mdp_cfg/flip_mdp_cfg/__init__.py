@@ -6,6 +6,7 @@ BODY_NAMES = (
     "RR_hip", "RR_thigh", "RR_calf", "RR_foot",
     "RL_hip", "RL_thigh", "RL_calf", "RL_foot",
 )
+UNDESIRED_CONTACT_LINK_NAMES = ["(?!.*_foot).*"]
 VELOCITY_RANGE = {
     "x": (-0.1, 0.1),
     "y": (-0.1, 0.1),

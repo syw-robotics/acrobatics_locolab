@@ -1,7 +1,7 @@
 
 BASE_LINK_NAME = "base_link"
 
-FLAT_CONTACT_SENSOR_LINK_NAMES = f"({BASE_LINK_NAME}|.*_(foot|calf))"
+CONTACT_SENSOR_LINK_NAMES = f"({BASE_LINK_NAME}|.*_(foot|calf|thigh))"
 
 # fmt: off
 JOINT_NAMES = [

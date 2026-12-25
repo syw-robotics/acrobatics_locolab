@@ -17,13 +17,13 @@ from isaaclab.sensors import ContactSensorCfg
 from isaaclab.sim.schemas import UsdPhysicsCollisionCfg
 from isaaclab.utils import configclass
 
-from locolab.assets.robots.unitree.Go2.go2 import UNITREE_GO2_CFG
+from locolab.assets.robots.unitree.Go2.go2 import UNITREE_GO2_IIT_INERTIA_CFG
 from locolab.utils.physics import set_locomotion_physics, set_self_collisions
 from locolab.utils.scene import blue_sky_light_cfg, flat_rough_terrain_visual_material_cfg
 from locolab.utils.terrains import TerrainImporterCfg
 from locolab.utils.terrains.terrains_cfg import FLAT_ROUGH_TERRAINS_CFG
 
-from .mdp_cfg import FLAT_CONTACT_SENSOR_LINK_NAMES
+from .mdp_cfg import CONTACT_SENSOR_LINK_NAMES
 from .mdp_cfg.flip_mdp_cfg import (
     ActionsCfg,
     CommandsCfg,
@@ -58,7 +58,11 @@ class Go2TrackingSceneCfg(InteractiveSceneCfg):
         debug_vis=False,
     )
 
-    robot: ArticulationCfg = UNITREE_GO2_CFG.replace(prim_path="{ENV_REGEX_NS}/Robot")
+    robot: ArticulationCfg = UNITREE_GO2_IIT_INERTIA_CFG.replace(prim_path="{ENV_REGEX_NS}/Robot")
+
+    contact_forces: ContactSensorCfg = ContactSensorCfg(
+        prim_path=f"{{ENV_REGEX_NS}}/Robot/{CONTACT_SENSOR_LINK_NAMES}", history_length=3, track_air_time=True
+    )
 
     sky_light: AssetBaseCfg = blue_sky_light_cfg()
 
@@ -87,9 +91,6 @@ class Go2FlipTrackingEnvCfg(ManagerBasedRLEnvCfg):
         self.sim.render_interval = self.decimation
         self.sim.physics_material = self.scene.terrain.physics_material
         set_locomotion_physics(self.sim, mjwarp=dict(njmax=256, nconmax=32), physx=dict(rigid_patch_count=2**17))
-        #  self.scene.robot.spawn.collision_props["/(?!.*(base|foot|calf)).*"] = [
-        #      UsdPhysicsCollisionCfg(collision_enabled=False)
-        ]
         set_self_collisions(self.scene.robot.spawn, True)
 
     def _configure_play(self):

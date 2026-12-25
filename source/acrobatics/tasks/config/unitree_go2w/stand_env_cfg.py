@@ -20,7 +20,7 @@ from locolab.utils.scene import blue_sky_light_cfg, flat_rough_terrain_visual_ma
 from locolab.utils.terrains import TerrainImporterCfg
 from locolab.utils.terrains.terrains_cfg import FLAT_ROUGH_TERRAINS_CFG
 
-from .mdp_cfg import FLAT_CONTACT_SENSOR_LINK_NAMES
+from .mdp_cfg import CONTACT_SENSOR_LINK_NAMES
 from .mdp_cfg.stand_mdp_cfg import (
     ActionsCfg,
     CommandsCfg,
@@ -69,7 +69,7 @@ class Go2WFlatSceneCfg(InteractiveSceneCfg):
     robot: ArticulationCfg = UNITREE_GO2W_CFG.replace(prim_path="{ENV_REGEX_NS}/Robot")
 
     contact_forces: ContactSensorCfg = ContactSensorCfg(
-        prim_path=f"{{ENV_REGEX_NS}}/Robot/{FLAT_CONTACT_SENSOR_LINK_NAMES}", history_length=3, track_air_time=True
+        prim_path=f"{{ENV_REGEX_NS}}/Robot/{CONTACT_SENSOR_LINK_NAMES}", history_length=3, track_air_time=True
     )
 
     sky_light: AssetBaseCfg = blue_sky_light_cfg()

@@ -14,7 +14,7 @@ import locolab.tasks.manager_based.locomotion.tracking.mdp as mdp
 
 from acrobatics.tasks.mdp.stand_mdp.rewards import joint_torques_l2_soft_limit
 
-from .. import JOINT_NAMES, PRESERVE_ORDER
+from .. import JOINT_NAMES, PRESERVE_ORDER, UNDESIRED_CONTACT_LINK_NAMES
 
 
 @configclass
@@ -77,8 +77,11 @@ class RewardsCfg:
         },
     )
     # -- collision --
-    self_collisions = RewTerm(
-        func=mdp.self_collision_cost,
+    undesired_contacts = RewTerm(
+        func=mdp.undesired_contacts,
         weight=-1.0,
-        params={"sensor_names": ["self_collision_contact_forces"], "force_threshold": 1.0},
+        params={
+            "sensor_cfg": SceneEntityCfg("contact_forces", body_names=UNDESIRED_CONTACT_LINK_NAMES),
+            "threshold": 1.0,
+        },
     )

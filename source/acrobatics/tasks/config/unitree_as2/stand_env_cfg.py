@@ -21,7 +21,7 @@ from locolab.utils.scene import blue_sky_light_cfg, flat_rough_terrain_visual_ma
 from locolab.utils.terrains import TerrainImporterCfg
 from locolab.utils.terrains.terrains_cfg import FLAT_ROUGH_TERRAINS_CFG
 
-from .mdp_cfg import BASE_LINK_NAME, FLAT_CONTACT_SENSOR_LINK_NAMES
+from .mdp_cfg import BASE_LINK_NAME, CONTACT_SENSOR_LINK_NAMES
 from .mdp_cfg.stand_mdp_cfg import (
     ActionsCfg,
     CommandsCfg,
@@ -70,7 +70,7 @@ class AS2FlatSceneCfg(InteractiveSceneCfg):
     robot: ArticulationCfg = UNITREE_AS2_CFG.replace(prim_path="{ENV_REGEX_NS}/Robot")
 
     contact_forces: ContactSensorCfg = ContactSensorCfg(
-        prim_path=f"{{ENV_REGEX_NS}}/Robot/{FLAT_CONTACT_SENSOR_LINK_NAMES}", history_length=3, track_air_time=True
+        prim_path=f"{{ENV_REGEX_NS}}/Robot/{CONTACT_SENSOR_LINK_NAMES}", history_length=3, track_air_time=True
     )
 
     sky_light: AssetBaseCfg = blue_sky_light_cfg()
@@ -105,7 +105,7 @@ class AS2HandStandEnvCfg(ManagerBasedRLEnvCfg):
         self.scene.robot.spawn.collision_props[f"/(?!.*({BASE_LINK_NAME}|foot|calf)).*"] = [
             UsdPhysicsCollisionCfg(collision_enabled=False)
         ]
-        self.scene.contact_forces.prim_path = f"{{ENV_REGEX_NS}}/Robot/{FLAT_CONTACT_SENSOR_LINK_NAMES}"
+        self.scene.contact_forces.prim_path = f"{{ENV_REGEX_NS}}/Robot/{CONTACT_SENSOR_LINK_NAMES}"
         self.scene.contact_forces.update_period = self.sim.dt
 
     def _configure_play(self):
